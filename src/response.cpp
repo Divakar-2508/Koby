@@ -42,6 +42,13 @@ Response Response::load_html(const std::string &file_path) {
     return r;
 }
 
+Response Response::html(const std::string &content) {
+    Response r(200, {{"Content-Type", "text/html"}});
+    r.content = content;
+
+    return r;
+}
+
 Response Response::json(const Json &json) {
     Response r(200, {{"Content-Type", "application/json"}});
     r.content = json.to_string();

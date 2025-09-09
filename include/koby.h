@@ -56,6 +56,7 @@ class Response {
     Response(int status_code, Headers headers);
     Response(const std::string &file_path);
 
+    static Response html(const std::string &content);
     static Response load_html(const std::string &file_path);
     static Response json(const Json &json);
     static Response text(const std::string &content);

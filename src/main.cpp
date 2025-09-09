@@ -6,7 +6,13 @@ int main() {
 
     my_server.get("/", [](Koby::Request &req) -> Koby::Response {
         std::cout << "Got an " << req.path << "\n";
-        return Koby::Response(200, "Baka Baka");
+        return Koby::Response(200, "Yo!");
+    });
+
+    // todo place holders
+    my_server.get("/{name}", [](Koby::Request &req) -> Koby::Response {
+        std::cout << "Got an " << req.path << "\n";
+        return Koby::Response(200, "todo!");
     });
 
     my_server.get("/html", [](Koby::Request &req) -> Koby::Response {
@@ -19,7 +25,7 @@ int main() {
         return Koby::Response(200, "hello world");
     });
 
-    my_server.post("/some_thing", [](Koby::Request &req) -> Koby::Response {
+    my_server.get("/json", [](Koby::Request &req) -> Koby::Response {
         std::cout << "Got an " << req.path << "\n";
         Koby::Json json = {
             {"name", "morbius"},
