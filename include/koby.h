@@ -16,7 +16,7 @@ class Response;
 class JsonValue;
 class Json;
 
-enum class Method { GET, POST, INVALID };
+enum class Method { GET, POST, DELETE, INVALID };
 
 using RouteHandler = std::function<Koby::Response(Koby::Request &)>;
 using Headers = std::unordered_map<std::string, std::string>;
@@ -28,8 +28,12 @@ std::string headers_to_string(const Headers &headers);
 std::string method_to_string(const Method &method);
 [[noreturn]] inline void route_error(const std::string &method,
                                      const std::string &route) {
-    throw std::runtime_error("[" + method + "] Route Handler for \"" + route +
-                             "\" already exists. Mistakes Won’t Be Tolerated.");
+    throw std::runtime_error(
+        "[" + method + "] Route Handler for \"" + route +
+        "\" already exists. Mistakes Won’t Be Tolerated.\n");
+}
+[[noreturn]] inline void error(const std::string &message) {
+    throw std::runtime_error(message + "\n");
 }
 
 class Request {
@@ -78,11 +82,9 @@ class Server {
     void run();
     void get(std::string route, RouteHandler handle);
     void post(std::string route, RouteHandler handle);
+    void del(std::string route, RouteHandler handle);
 
   private:
-    asio::io_context context;
-    asio::ip::tcp::endpoint endpoint;
-    asio::ip::tcp::acceptor acceptor;
     std::unordered_map<std::string, std::unordered_map<Method, RouteHandler>>
         route_map;
 };
@@ -90,16 +92,25 @@ class Server {
 class Json {
   public:
     Json(std::initializer_list<std::pair<const std::string, JsonValue>>);
-    std::string to_string() const;
     static Json parse(const std::string &content);
+    JsonValue &operator[](const std::string &key) { return value[key]; }
+
+    std::string to_string() const;
+    bool contains(const std::string &key) const;
 
   private:
     using JsonMap = std::map<std::string, JsonValue>;
     JsonMap value;
 };
 
+struct Null {};
+
+constexpr Null null{};
+
 class JsonValue {
   public:
+    JsonValue();
+    JsonValue(Null null);
     JsonValue(int val);
     JsonValue(bool val);
     JsonValue(double val);
@@ -110,9 +121,21 @@ class JsonValue {
     JsonValue(std::initializer_list<JsonValue> list);
 
     std::string to_string() const;
+    bool contains(const std::string &key) const;
+
+    template <typename T> T inner() const;
+    int get_int() const;
+    bool get_bool() const;
+    double get_double() const;
+    std::string get_string() const;
+    JsonArray get_array() const;
+    Json get_json() const;
+
+    JsonValue &operator[](const std::string &key);
 
   private:
-    using Value = std::variant<std::string, int, double, bool, JsonArray, Json>;
+    using Value =
+        std::variant<bool, int, double, std::string, JsonArray, Json, Null>;
     Value value;
 };
 

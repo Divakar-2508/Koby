@@ -4,8 +4,7 @@ project(Koby)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(Koby
-    src/main.cpp
+add_library(Koby 
     src/server.cpp
     src/request.cpp
     src/util.cpp
@@ -13,14 +12,10 @@ add_executable(Koby
     src/json.cpp
 )
 
-target_include_directories(Koby PRIVATE 
-    include
-    /usr/include/asio
-)
+target_include_directories(Koby PUBLIC include)
 
+target_include_directories(Koby PRIVATE libs/tcp/include)
+target_link_libraries(Koby PRIVATE ${CMAKE_SOURCE_DIR}/libs/tcp/libtcp.a)
 
-target_link_libraries(Koby 
-    pthread
-)
-
-
+add_executable(koby_example examples/hello_world.cpp)
+target_link_libraries(koby_example PRIVATE Koby)

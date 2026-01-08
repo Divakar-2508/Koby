@@ -1,5 +1,7 @@
 #include "koby.h"
 #include <initializer_list>
+#include <type_traits>
+#include <variant>
 
 namespace Koby {
 
@@ -20,6 +22,17 @@ std::string Json::to_string() const {
     return iss.str();
 }
 
+bool Json::contains(const std::string &key) const {
+    return value.contains(key);
+}
+
+Json Json::parse(const std::string &content) {
+    // to be done
+    return Json{};
+}
+
+JsonValue::JsonValue() : value(null) {}
+JsonValue::JsonValue(Null null) : value(null) {}
 JsonValue::JsonValue(int val) : value(val) {}
 JsonValue::JsonValue(bool val) : value(val) {}
 JsonValue::JsonValue(double val) : value(val) {}
@@ -42,11 +55,13 @@ std::string JsonValue::to_string() const {
                 return "\"" + val + "\"";
             } else if constexpr (std::is_same_v<T, Json>) {
                 return val.to_string();
+            } else if constexpr (std::is_same_v<T, Null>) {
+                return "null";
             } else {
                 std::string buffer = "[";
                 for (int i = 0; i < val.size() - 1; ++i) {
                     buffer.append(val[i].to_string());
-                    buffer.append(", ");
+                    buffer.append(",");
                 }
                 buffer.append(val.back().to_string());
                 buffer.append("]");
@@ -56,6 +71,21 @@ std::string JsonValue::to_string() const {
         value);
 }
 
-// Json Json::parse(const std::string &content) {}
+int JsonValue::get_int() const {
+    auto some = std::get_if<int>(&value);
+
+    if (some)
+        return *some;
+
+    Koby::error("Called get_int() on a non int JsonValue");
+}
+
+template <typename T> T JsonValue::inner() const {
+    if (auto ptr = std::get_if<T>(&value)) {
+        return *ptr;
+    }
+
+    Koby::error("JsonValue type mismatch in get<>()");
+}
 
 } // namespace Koby

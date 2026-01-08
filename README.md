@@ -1,15 +1,8 @@
 # Koby
 
-Koby is a lightweight, modern C++ web server framework with JSON support, inspired by Express.js and built using Asio. It enables you to rapidly create REST APIs and web applications in C++ with a clean, expressive syntax.
-
-## Features
-
-- Simple API for defining routes (`GET`, `POST`, etc.)
-- JSON parsing and response utilities
-- HTML response support
-- Asynchronous networking with Asio
-- Custom error pages (e.g., a fun 404 page)
-- Modern C++ (C++23) codebase
+Koby is a lightweight, modern C++ web server **library** with JSON support, made with no external dependencies.
+Works on C++ 23.
+**Note** - This project was/is made for learning purpose..
 
 ## Example
 
@@ -49,9 +42,8 @@ int main() {
 
 ### Prerequisites
 
-- A C++23 compatible compiler (e.g., GCC 13+, Clang 16+, MSVC 2022+)
+- C++23 Compatible Compiler.
 - CMake 4.0+
-- [Asio](https://think-async.com/) (header-only, no Boost required)
 
 ### Building
 
@@ -91,20 +83,5 @@ src/             # Source code
 CMakeLists.txt   # Build configuration
 ```
 
-## Contribution
-
-Contributions are welcome! Please open an issue or pull request for bug fixes, new features, or improvements.
-
-1. Fork the repo
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -am 'Add some feature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is currently unlicensed. Please open an issue if you’d like to contribute under a specific license.
-
 ---
 
-Made with ❤️ by [Divakar-2508](https://github.com/Divakar-2508)

@@ -10,6 +10,8 @@ Method parse_method(const std::string &str) {
         return Method::GET;
     } else if (str == "POST") {
         return Method::POST;
+    } else if (str == "DELETE") {
+        return Method::DELETE;
     } else {
         return Method::INVALID;
     }
