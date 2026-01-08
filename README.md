@@ -16,32 +16,33 @@ Koby is a lightweight, modern C++ web server framework with JSON support, inspir
 ```cpp
 #include "koby.h"
 #include <iostream>
+#include <stdexcept>
+
+Koby::Response index_route(Koby::Request &req) {
+    return Koby::Response::load_html("some.html");
+}
 
 int main() {
-    Koby::Server my_server(8088);
+    try {
+        Koby::Server my_server(8088);
 
-    my_server.get("/", [](Koby::Request &req) -> Koby::Response {
-        std::cout << "Got an " << req.path << "\n";
-        return Koby::Response(200, "Hello from Koby!");
-    });
+        my_server.get("/", [](Koby::Request &req) -> Koby::Response {
+            return Koby::Response::json(Koby::Json{{"name", "something"},
+                                                   {"two", "three"},
+                                                   {"Age", 3},
+                                                   {"Marks", {12, 34, 12}}});
+        });
 
-    my_server.get("/html", [](Koby::Request &req) -> Koby::Response {
-        return Koby::Response::load_html("some.html");
-    });
+        my_server.get("/home", [](Koby::Request &req) -> Koby::Response {
+            return Koby::Response::text("Hello World!");
+        });
 
-    my_server.post("/json", [](Koby::Request &req) -> Koby::Response {
-        Koby::Json json = {
-            {"name", "morbius"},
-            {"IsMarried", false},
-            {"Body Count", 20000},
-            {"Height", 6.12},
-            {"Hobbies", Koby::Json{{"morning", {"waking", "sleeping"}}, {"evening", {"Eating", "killing"}}}}
-        };
-        return Koby::Response::json(json);
-    });
+        my_server.get("/some", index_route);
 
-    std::cout << "Koby is running at http://localhost:" << my_server.port << std::endl;
-    my_server.run();
+        my_server.run();
+    } catch (std::runtime_error e) {
+        std::cerr << e.what();
+    }
 }
 ```
 
