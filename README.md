@@ -9,10 +9,7 @@ Koby is a lightweight, modern C++ web server framework with JSON support, inspir
 
 - Simple API for defining routes (`GET`, `POST`, etc.)
 - JSON parsing and response utilities
-- HTML response support
-- Asynchronous networking with Asio
-- Custom error pages (e.g., a fun 404 page)
-- Modern C++ (C++23) codebase
+- Easy to get started
 
 ## Example
 
@@ -55,7 +52,6 @@ int main() {
 
 - A C++23 compatible compiler (e.g., GCC 13+, Clang 16+, MSVC 2022+)
 - CMake 4.0+
-- [Asio](https://think-async.com/) (header-only, no Boost required)
 
 ### Building
 
