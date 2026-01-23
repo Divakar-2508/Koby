@@ -2,6 +2,9 @@
 
 Koby is a lightweight, modern C++ web server framework with JSON support, inspired by Express.js and built using Asio. It enables you to rapidly create REST APIs and web applications in C++ with a clean, expressive syntax.
 
+## Status
+⚠️ Work in Progess
+
 ## Features
 
 - Simple API for defining routes (`GET`, `POST`, etc.)
