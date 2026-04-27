@@ -20,6 +20,13 @@ void Server::run() {
 
         for (;;) {
             int rlen = socket.read(buffer, 1024);
+            if (rlen == 0) {
+                std::string response = "Invalid Request Format";
+                socket.write(response.c_str(), response.length());
+                socket.close();
+                break;
+            }
+
             request.append(buffer, rlen);
 
             if (request.contains("\r\n\r\n")) {
@@ -67,7 +74,7 @@ void Server::post(std::string route, RouteHandler handle) {
 
 void Server::del(std::string route, RouteHandler handle) {
     if (route_map[route].contains(Method::DELETE)) {
-        Koby::route_error("POST", route);
+        Koby::route_error("DELETE", route);
     }
     route_map[route][Method::DELETE] = handle;
 }

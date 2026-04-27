@@ -46,6 +46,8 @@ std::string method_to_string(const Method &method) {
         return "GET";
     case Koby::Method::POST:
         return "POST";
+    case Koby::Method::DELETE:
+        return "DELETE";
     default:
         return "INVALID";
     }

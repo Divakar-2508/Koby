@@ -1,5 +1,6 @@
 #include "koby.h"
 #include <initializer_list>
+#include <sstream>
 #include <type_traits>
 #include <variant>
 
@@ -27,7 +28,7 @@ bool Json::contains(const std::string &key) const {
 }
 
 Json Json::parse(const std::string &content) {
-    // to be done
+    std::stringstream ss(content);
     return Json{};
 }
 

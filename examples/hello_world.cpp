@@ -9,6 +9,7 @@ Koby::Response index_route(Koby::Request &req) {
 int main() {
     try {
         Koby::Server my_server(8088);
+
         my_server.get("/", [](Koby::Request &req) -> Koby::Response {
             return Koby::Response::json(Koby::Json{{"name", "something"},
                                                    {"two", "three"},
